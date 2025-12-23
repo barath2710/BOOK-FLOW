@@ -1,0 +1,105 @@
+import { Link, useLocation } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Calendar, Menu, X } from 'lucide-react';
+import { useState } from 'react';
+
+export function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const isAuthPage = location.pathname.includes('/auth') || location.pathname.includes('/login');
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <div className="container flex h-16 items-center justify-between">
+        <Link to="/" className="flex items-center gap-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
+            <Calendar className="h-5 w-5 text-primary-foreground" />
+          </div>
+          <span className="font-display text-xl font-bold text-foreground">BookFlow</span>
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-8">
+          <Link 
+            to="/businesses" 
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Browse Businesses
+          </Link>
+          <Link 
+            to="/how-it-works" 
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            How It Works
+          </Link>
+          <Link 
+            to="/for-business" 
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            For Businesses
+          </Link>
+        </nav>
+
+        {/* Desktop Auth Buttons */}
+        {!isAuthPage && (
+          <div className="hidden md:flex items-center gap-3">
+            <Button variant="ghost" asChild>
+              <Link to="/auth/login">Sign In</Link>
+            </Button>
+            <Button asChild>
+              <Link to="/auth/register">Get Started</Link>
+            </Button>
+          </div>
+        )}
+
+        {/* Mobile Menu Button */}
+        <button
+          className="md:hidden p-2 text-muted-foreground hover:text-foreground"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
+          {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-border bg-background">
+          <nav className="container py-4 flex flex-col gap-4">
+            <Link 
+              to="/businesses" 
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Browse Businesses
+            </Link>
+            <Link 
+              to="/how-it-works" 
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              How It Works
+            </Link>
+            <Link 
+              to="/for-business" 
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              For Businesses
+            </Link>
+            {!isAuthPage && (
+              <div className="flex flex-col gap-2 pt-4 border-t border-border">
+                <Button variant="outline" asChild>
+                  <Link to="/auth/login" onClick={() => setMobileMenuOpen(false)}>Sign In</Link>
+                </Button>
+                <Button asChild>
+                  <Link to="/auth/register" onClick={() => setMobileMenuOpen(false)}>Get Started</Link>
+                </Button>
+              </div>
+            )}
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
