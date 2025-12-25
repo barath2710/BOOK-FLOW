@@ -32,60 +32,77 @@ export function BusinessCard({ business }: BusinessCardProps) {
     return `${hours.openTime} - ${hours.closeTime}`;
   };
 
+  const isOpen = () => {
+    const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    const today = days[new Date().getDay()] as keyof typeof business.workingHours;
+    return business.workingHours[today].isOpen;
+  };
+
   return (
-    <Card className="group hover:shadow-lg transition-all duration-300 overflow-hidden">
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+    <Card className="group border border-slate-200 hover:border-blue-300 hover:shadow-2xl transition-all duration-300 overflow-hidden bg-white rounded-xl">
+      <CardHeader className="pb-4 border-b border-slate-100">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-center gap-4 flex-1">
+            <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-gradient-to-br from-blue-100 to-cyan-100 text-blue-600 flex-shrink-0">
               {categoryIconMap[business.category]}
             </div>
-            <div>
-              <h3 className="font-display font-semibold text-lg text-foreground group-hover:text-primary transition-colors">
+            <div className="flex-1">
+              <h3 className="font-bold text-lg text-slate-900 group-hover:text-blue-600 transition-colors">
                 {business.name}
               </h3>
-              <Badge variant="secondary" className="mt-1">
+              <Badge className="mt-2 bg-blue-100 text-blue-700 hover:bg-blue-100 font-semibold">
                 {categoryLabels[business.category]}
               </Badge>
             </div>
           </div>
         </div>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <p className="text-sm text-muted-foreground line-clamp-2">
+      <CardContent className="space-y-5 pt-5">
+        <p className="text-sm text-slate-600 line-clamp-2 leading-relaxed">
           {business.description}
         </p>
         
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPin className="h-4 w-4 shrink-0" />
-            <span className="line-clamp-1">{business.location}</span>
+        <div className="space-y-3">
+          <div className="flex items-center gap-3 text-sm text-slate-700">
+            <MapPin className="h-5 w-5 shrink-0 text-blue-600" />
+            <span className="line-clamp-1 font-medium">{business.location}</span>
           </div>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Clock className="h-4 w-4 shrink-0" />
-            <span>{getTodayHours()}</span>
+          <div className="flex items-center gap-3 text-sm text-slate-700">
+            <Clock className="h-5 w-5 shrink-0 text-blue-600" />
+            <span className="font-medium">
+              {getTodayHours()}
+              {isOpen() && <span className="text-green-600 ml-2 font-bold">● Open</span>}
+            </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 pt-2">
+        <div className="flex items-center gap-2 pt-2 flex-wrap">
           {business.bookingType === 'appointment' && (
-            <Badge variant="outline" className="text-xs">Appointments</Badge>
+            <Badge className="bg-green-100 text-green-700 hover:bg-green-100 font-semibold">
+              📅 Appointments
+            </Badge>
           )}
           {business.bookingType === 'ticket' && (
-            <Badge variant="outline" className="text-xs">Tickets</Badge>
+            <Badge className="bg-purple-100 text-purple-700 hover:bg-purple-100 font-semibold">
+              🎫 Tickets
+            </Badge>
           )}
           {business.bookingType === 'both' && (
             <>
-              <Badge variant="outline" className="text-xs">Appointments</Badge>
-              <Badge variant="outline" className="text-xs">Tickets</Badge>
+              <Badge className="bg-green-100 text-green-700 hover:bg-green-100 font-semibold">
+                📅 Appointments
+              </Badge>
+              <Badge className="bg-purple-100 text-purple-700 hover:bg-purple-100 font-semibold">
+                🎫 Tickets
+              </Badge>
             </>
           )}
         </div>
 
-        <Button asChild className="w-full mt-2" variant="secondary">
+        <Button asChild className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg h-12 group-hover:shadow-lg transition-all">
           <Link to={`/businesses/${business.id}`}>
-            View Details
-            <ArrowRight className="h-4 w-4" />
+            Book Now
+            <ArrowRight className="h-5 w-5 ml-2" />
           </Link>
         </Button>
       </CardContent>

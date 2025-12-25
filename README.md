@@ -1,18 +1,12 @@
-# Welcome to your Lovable project
+# BookFlow - Appointments & Tickets Management Platform
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+**Description**: A universal platform for appointments and ticket bookings. One solution for every business.
 
 ## How can I edit this code?
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
+You can edit this code using any code editor like VS Code.
 
 **Use your preferred IDE**
 
@@ -62,12 +56,11 @@ This project is built with:
 
 ## How can I deploy this project?
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+You can deploy this project to any hosting platform like Vercel, Netlify, or your own server. Build the project with `npm run build` and deploy the `dist` folder.
 
-## Can I connect a custom domain to my Lovable project?
+## Getting Started
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+1. Install dependencies: `npm install` or `bun install`
+2. Run development server: `npm run dev` or `bun run dev`
+3. Build for production: `npm run build` or `bun run build`
+4. Preview production build: `npm run preview` or `bun run preview`
