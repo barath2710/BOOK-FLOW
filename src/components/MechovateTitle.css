@@ -1,0 +1,281 @@
+/* ========================================
+   MECHOVATE 1.0 - FUTURISTIC TYPOGRAPHY
+   ======================================== */
+
+/* Font Import - Using Google Fonts for bold, industrial aesthetic */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@700;800;900&display=swap');
+
+:root {
+  /* Color Palette - Metallic Blue/Cyan Gradient */
+  --mechovate-primary: #00d4ff;
+  --mechovate-secondary: #0099cc;
+  --mechovate-dark: #001a33;
+  --mechovate-accent: #00ffff;
+  --mechovate-glow: #00d4ff;
+  --mechovate-shadow-color: rgba(0, 20, 40, 0.8);
+}
+
+/* Container for positioning context */
+.mechovate-container {
+  position: relative;
+  display: inline-block;
+  font-family: 'Orbitron', 'Exo 2', sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Base Title Styling */
+.mechovate-title {
+  margin: 0;
+  padding: 0;
+  position: relative;
+  font-weight: 900;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Main text with gradient fill */
+.mechovate-text {
+  display: block;
+  position: relative;
+  z-index: 2;
+  
+  /* Metallic Blue/Cyan Gradient */
+  background: linear-gradient(
+    135deg,
+    #00ffff 0%,
+    #00d4ff 25%,
+    #0099cc 50%,
+    #0066ff 75%,
+    #00d4ff 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  
+  /* Text Shadow for 3D Depth */
+  filter: drop-shadow(0 4px 8px rgba(0, 20, 40, 0.6));
+}
+
+/* ========================================
+   SIZE VARIANTS
+   ======================================== */
+
+.mechovate-large .mechovate-text {
+  font-size: 4.5rem;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+  text-shadow: 
+    0 2px 4px rgba(0, 20, 40, 0.4),
+    0 4px 8px rgba(0, 20, 40, 0.3);
+}
+
+.mechovate-medium .mechovate-text {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.mechovate-small .mechovate-text {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+/* ========================================
+   NEON GLOW EFFECT
+   ======================================== */
+
+.mechovate-neon .mechovate-text {
+  text-shadow:
+    0 0 10px rgba(0, 255, 255, 0.5),
+    0 0 20px rgba(0, 212, 255, 0.4),
+    0 0 30px rgba(0, 153, 204, 0.3),
+    0 0 40px rgba(0, 102, 255, 0.2),
+    0 2px 4px rgba(0, 20, 40, 0.8);
+}
+
+.mechovate-neon .mechovate-glow-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110%;
+  height: 110%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mechovate-glow-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 255, 255, 0.1) 0%,
+    rgba(0, 212, 255, 0.05) 30%,
+    transparent 70%
+  );
+  filter: blur(15px);
+}
+
+.mechovate-glow-inner {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 212, 255, 0.15) 0%,
+    rgba(0, 153, 204, 0.05) 50%,
+    transparent 100%
+  );
+  filter: blur(8px);
+}
+
+/* ========================================
+   SOLID VARIANT (Metallic without glow)
+   ======================================== */
+
+.mechovate-solid .mechovate-text {
+  text-shadow:
+    2px 2px 0px rgba(0, 20, 40, 0.5),
+    4px 4px 0px rgba(0, 20, 40, 0.3),
+    6px 6px 0px rgba(0, 20, 40, 0.1);
+}
+
+/* ========================================
+   METALLIC VARIANT (3D Bevel effect)
+   ======================================== */
+
+.mechovate-metallic .mechovate-text {
+  /* Inner Shadow for bevel */
+  text-shadow:
+    -1px -1px 0px rgba(255, 255, 255, 0.2),
+    1px 1px 0px rgba(0, 20, 40, 0.5),
+    2px 2px 2px rgba(0, 20, 40, 0.4),
+    3px 3px 4px rgba(0, 20, 40, 0.3),
+    4px 4px 8px rgba(0, 20, 40, 0.2),
+    0 0 15px rgba(0, 212, 255, 0.25);
+}
+
+/* ========================================
+   SHADOW LAYER (3D Depth/Extrusion)
+   ======================================== */
+
+.mechovate-shadow {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 20, 40, 0.6),
+    rgba(0, 20, 40, 0.1)
+  );
+  filter: blur(10px);
+  z-index: -1;
+}
+
+/* Alternative bevel effect using CSS borders */
+.mechovate-title::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ========================================
+   ANIMATION STATES
+   ======================================== */
+
+@keyframes mechovate-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5))
+            drop-shadow(0 0 20px rgba(0, 212, 255, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.8))
+            drop-shadow(0 0 40px rgba(0, 212, 255, 0.5));
+  }
+}
+
+@keyframes mechovate-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 10px rgba(0, 255, 255, 0.5),
+      0 0 20px rgba(0, 212, 255, 0.4),
+      0 0 30px rgba(0, 153, 204, 0.3),
+      0 0 40px rgba(0, 102, 255, 0.2);
+  }
+  20%, 24%, 55% {
+    text-shadow:
+      0 0 5px rgba(0, 255, 255, 0.3),
+      0 0 10px rgba(0, 212, 255, 0.2);
+  }
+}
+
+.mechovate-neon:hover .mechovate-text {
+  animation: mechovate-pulse 2s ease-in-out infinite;
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+
+@media (max-width: 768px) {
+  .mechovate-large .mechovate-text {
+    font-size: 3rem;
+  }
+  
+  .mechovate-medium .mechovate-text {
+    font-size: 2rem;
+  }
+  
+  .mechovate-small .mechovate-text {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .mechovate-large .mechovate-text {
+    font-size: 2rem;
+  }
+  
+  .mechovate-medium .mechovate-text {
+    font-size: 1.5rem;
+  }
+  
+  .mechovate-small .mechovate-text {
+    font-size: 1rem;
+  }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.mechovate-container.no-glow .mechovate-glow-wrapper {
+  display: none;
+}
+
+.mechovate-container.bold .mechovate-text {
+  font-weight: 900;
+}
+
+.mechovate-container.ultra-wide .mechovate-text {
+  letter-spacing: 0.35em;
+  font-stretch: expanded;
+}
